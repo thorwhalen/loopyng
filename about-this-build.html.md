@@ -2,7 +2,7 @@
 
 # About this build
 
-This documentation was built on **2026-11-22 13:01 UTC** from commit <a href="https://github.com/thorwhalen/loopyng/commit/0e7a27f41b61fceee4fc8c331158b11e7a433ece"><code>0e7a27f</code></a> on branch <code>main</code>, for **loopyng 0.2.4** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-11-30 12:49 UTC** from commit <a href="https://github.com/thorwhalen/loopyng/commit/951870209acf38c28b4f9fd9c8f1dee63b3750fb"><code>9518702</code></a> on branch <code>main</code>, for **loopyng 0.2.5** (from <code>pyproject.toml</code>).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -11,9 +11,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                                                                                                                                           |
 |---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Commit              | <a href="https://github.com/thorwhalen/loopyng/commit/0e7a27f41b61fceee4fc8c331158b11e7a433ece"><code>0e7a27f41b61fceee4fc8c331158b11e7a433ece</code></a> |
+| Commit              | <a href="https://github.com/thorwhalen/loopyng/commit/951870209acf38c28b4f9fd9c8f1dee63b3750fb"><code>951870209acf38c28b4f9fd9c8f1dee63b3750fb</code></a> |
 | Branch              | <code>main</code>                                                                                                                                         |
-| Tags at this commit | <code>0.2.4</code>                                                                                                                                        |
+| Tags at this commit | <code>0.2.5</code>                                                                                                                                        |
 | Working tree        | clean                                                                                                                                                     |
 | Remote              | <code>https://github.com/thorwhalen/loopyng</code>                                                                                                        |
 
@@ -22,15 +22,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                                            |
 |--------------|--------------------------------------------------------------------------------------------|
 | Repository   | <code>thorwhalen/loopyng</code>                                                            |
-| Run          | <a href="https://github.com/thorwhalen/loopyng/actions/runs/45025056996">45025056996</a>   |
+| Run          | <a href="https://github.com/thorwhalen/loopyng/actions/runs/46421849193">46421849193</a>   |
 | Ref          | <code>refs/heads/main</code>                                                               |
-| Event commit | <code>2e469fbab108a5cc2ac7b12d496ebd7dd987373e</code> (in the history of the built commit) |
+| Event commit | <code>e35e814c14bfe088bbfa927f66bac88e3a32d048</code> (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.23  |
+| epythet  | 0.2.25  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -49,14 +49,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/loopyng/0.2.4/">0.2.4</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/loopyng/0.2.5/">0.2.5</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/loopyng && cd loopyng
-git checkout 0e7a27f41b61fceee4fc8c331158b11e7a433ece
-pip install "epythet==0.2.23"
+git checkout 951870209acf38c28b4f9fd9c8f1dee63b3750fb
+pip install "epythet==0.2.25"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
