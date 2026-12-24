@@ -215,6 +215,7 @@ class Sound:
         wf_to_save = self.wf
         if self.wf.dtype in (int16, "int16"):
             wf_to_save = self.wf.astype("float32") / 32768.0
+            kwargs.setdefault("subtype", "FLOAT")
 
         kwargs.setdefault("subtype", subtype_of_wf(wf_to_save))
         sf.write(filepath, wf_to_save, samplerate=samplerate, **kwargs)

@@ -47,6 +47,8 @@ def test_save_to_wav_default_subtype(tmp_path):
     audio.Sound(WF, 8000).save_to_wav(filepath)
     assert sf.info(filepath).subtype == "FLOAT"
     np.testing.assert_allclose(sf.read(filepath)[0], WF / 2**15)
+    audio.Sound().save_to_wav(filepath)
+    assert sf.info(filepath).subtype == "FLOAT"
 
 
 @SOUND_CLASSES
@@ -67,10 +69,16 @@ def test_the_default_bleep_is_a_buzz_at_the_sample_rate():
     assert not wf[200:500].any()
 
 
+def _n_annotations(json_str):
+    (annots,) = [c for c in json.loads(json_str)["data"] if c["channel"] == "annot"]
+    return len(annots["data"])
+
+
 def test_all_intervals_by_default():
-    n_items = len(json.loads(five_channel_json_data(rescaler="identity")))
-    n_items_of_all = len(json.loads(five_channel_json_data(6, rescaler="identity")))
-    assert n_items == n_items_of_all
+    # 2 tags, items_per_tag intervals each
+    assert _n_annotations(five_channel_json_data(items_per_tag=3)) == 6
+    assert _n_annotations(five_channel_json_data(0.5, items_per_tag=3)) == 3
+    assert _n_annotations(five_channel_json_data(1, items_per_tag=3)) == 1
 
 
 @pytest.mark.parametrize("freq, period", [(441, 100), (100, 441), (4410, 10)])
@@ -83,6 +91,10 @@ def test_triangular_tone_has_the_asked_frequency(freq, period):
     assert wf.max() == one[top] and one[top] > 29800
     assert (np.diff(one[: top + 1]) > 0).all()  # rises
     assert (np.diff(one[top + 1 :]) < 0).all()  # and falls
+
+
+def test_triangular_tone_stays_in_the_int16_range():
+    assert triangular_tone(200, freq=441, max_amplitude=2**15).max() == 2**15 - 1
 
 
 def test_the_words_have_different_lengths():

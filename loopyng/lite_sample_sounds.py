@@ -91,6 +91,7 @@ def triangular_tone(
     phase = np.arange(pattern_length) / pattern_length
     # rises from -max_amplitude to max_amplitude at half the period, and falls back
     pattern = np.round(max_amplitude * (1 - 4 * np.abs(phase - 0.5)))
+    pattern = np.minimum(pattern, np.iinfo(np.int16).max)
     return chk_from_pattern(chk_size, pattern)
 
 
