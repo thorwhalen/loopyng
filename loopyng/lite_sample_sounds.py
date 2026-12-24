@@ -85,10 +85,13 @@ def triangular_tone(
     """
     Generates a triangular tone using given arguments
     >>> np.random.seed(1)
-    >>> assert all(triangular_tone(5) == [-30000, -29900, -29800, -29700, -29600])
+    >>> assert all(triangular_tone(5) == [-30000, -28800, -27600, -26400, -25200])
     """
     pattern_length = int(sr / freq)
-    pattern = np.arange(-max_amplitude, max_amplitude, pattern_length)
+    phase = np.arange(pattern_length) / pattern_length
+    # rises from -max_amplitude to max_amplitude at half the period, and falls back
+    pattern = np.round(max_amplitude * (1 - 4 * np.abs(phase - 0.5)))
+    pattern = np.minimum(pattern, np.iinfo(np.int16).max)
     return chk_from_pattern(chk_size, pattern)
 
 
@@ -130,7 +133,7 @@ class AnnotatedWaveform:
     >>> wf, annots = annotated_wf.get_wf_and_annots()
     >>> assert list(wf) == [
     ...     3003, -17828, -24808, 2511, 0, 1902, 3797, 5677, -30000,
-    ...     -29900, -29800, -29700, 30000, 30000, 30000, 30000
+    ...     -28800, -27600, -26400, 30000, 30000, 30000, 30000
     ... ]
     >>> assert list(next(chk_tag_gen)[0]) == [20057, 13723, -22187, 22047]
     """
@@ -236,7 +239,7 @@ def tag_wf_gen(
 
     The first 5 numbers of the triangular tone
 
-    >>> assert list(tag_and_wf_seq[2][1][:5]) == [-30000, -29900, -29800, -29700, -29600]
+    >>> assert list(tag_and_wf_seq[2][1][:5]) == [-30000, -28800, -27600, -26400, -25200]
 
     """
     tag_wfgen_map = dict(tag_wfgen_map)

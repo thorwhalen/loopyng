@@ -412,7 +412,7 @@ def wf_with_timed_bleeps(
     """Not sure this works as expected. Docs needed."""
     if isinstance(bleep_spec, (int, float)):
         bleep_size = int(bleep_spec)
-        bleep_spec = mk_some_buzz_wf(sr)[:bleep_size]
+        bleep_spec = mk_some_buzz_wf(sr=sr)[:bleep_size]
     if isinstance(bleep_loc, (int, float)):
         bleep_loc = range(0, n_samples, bleep_loc)
 

@@ -34,20 +34,16 @@ def gen_words(
 ):
     """
     Returns a generator of lists, with each consisting of n repetitions of a random word for alphabet, with n being
-    determined by a normal distribution with mean N and variance N * spread_pct
+    drawn, for each list, from a normal distribution with mean N and variance N * spread_pct
     >>> gen = gen_words(N=3, alphabet=('foo',), spread_pct=0)
     >>> assert next(gen) == ['foo', 'foo', 'foo']
     """
-    if proba_dist == "normal":
-        sigma = N * spread_pct
-        mu = N
-        dist = normal_dist(mu, sigma)
-    else:
+    if proba_dist != "normal":
         raise NotImplementedError(
             f"Probability distribution {proba_dist} not implemented"
         )
     while True:
-        length = dist
+        length = normal_dist(mu=N, sigma=N * spread_pct)
         word = [random.choice(alphabet)] * int(length)
         yield word
 

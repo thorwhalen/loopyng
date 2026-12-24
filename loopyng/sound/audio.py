@@ -5,7 +5,7 @@ Provides classes and functions for working with audio data, including
 playback, visualization, and basic audio transformations.
 """
 
-from numpy import array, max, log10, ceil, int16, hstack, zeros, argmin, ndim
+from numpy import array, max, log10, ceil, int16, concatenate, zeros, argmin, ndim
 from numpy.random import randint
 import soundfile as sf
 import os
@@ -203,11 +203,10 @@ class Sound:
         return cls(sr=sr, wf=zeros(int(round(seconds * sr)), wf_type))
 
     def save_to_wav(self, filepath=None, samplerate=None, **kwargs):
-        subtype = kwargs.get("subtype", subtype_of_wf(self.wf))
         samplerate = samplerate or self.sr
         if isinstance(filepath, int):
             rand_range = filepath
-            template = "sound_save_{:0" + str(int(ceil(log10(rand_range)))) + ".0}.wav"
+            template = "sound_save_{:0" + str(int(ceil(log10(rand_range)))) + "}.wav"
             filepath = template.format(randint(0, rand_range))
         else:
             filepath = filepath or "sound_save.wav"
@@ -216,10 +215,10 @@ class Sound:
         wf_to_save = self.wf
         if self.wf.dtype in (int16, "int16"):
             wf_to_save = self.wf.astype("float32") / 32768.0
-            if "subtype" not in kwargs:
-                subtype = "FLOAT"
+            kwargs.setdefault("subtype", "FLOAT")
 
-        sf.write(filepath, wf_to_save, samplerate=samplerate, subtype=subtype, **kwargs)
+        kwargs.setdefault("subtype", subtype_of_wf(wf_to_save))
+        sf.write(filepath, wf_to_save, samplerate=samplerate, **kwargs)
 
     ####################################################################################################################
     # TRANSFORMATIONS
@@ -253,7 +252,7 @@ class Sound:
         assert self.sr == append_sound.sr, (
             "Sounds need to have the same sample rate to be appended"
         )
-        return Sound(sr=self.sr, wf=hstack(self.wf, append_sound.wf))
+        return Sound(sr=self.sr, wf=concatenate((self.wf, append_sound.wf)))
 
     ####################################################################################################################
     # DISPLAY FUNCTIONS
