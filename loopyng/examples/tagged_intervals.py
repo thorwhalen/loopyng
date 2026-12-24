@@ -194,9 +194,17 @@ def read_chk(wf, interval, sr=DFLT_SR):
 
 
 def thin_out(array, sample_size: int | float = 0.5):
-    """Thin out an array by randomly selecting a sample of the array."""
+    """Thin out an array by randomly selecting a sample of the array (in the same order).
+
+    A float up to 1.0 is the proportion to keep; anything else is the number of items.
+
+    >>> thin_out([10, 20, 30, 40], 1.0).tolist()
+    [10, 20, 30, 40]
+    >>> len(thin_out([10, 20, 30, 40], 0.5)), len(thin_out([10, 20, 30, 40], 1))
+    (2, 1)
+    """
     array_len = len(array)
-    if sample_size < 1:
+    if isinstance(sample_size, float) and sample_size <= 1:
         sample_size = array_len * sample_size
     sample_size = int(sample_size)
     indices = sorted(np.random.choice(array_len, sample_size, replace=False))
@@ -246,4 +254,3 @@ def five_channel_json_data(
 
     json_str = intervals_to_json(intervals, rescaler=rescaler)
     return json_str
-

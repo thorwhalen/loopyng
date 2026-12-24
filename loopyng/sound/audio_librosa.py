@@ -11,7 +11,7 @@ from numpy import (
     log10,
     ceil,
     int16,
-    hstack,
+    concatenate,
     zeros,
     argmin,
     ndim,
@@ -215,15 +215,15 @@ class Sound:
         return cls(sr=sr, wf=zeros(int(round(seconds * sr)), wf_type))
 
     def save_to_wav(self, filepath=None, samplerate=None, **kwargs):
-        subtype = kwargs.get("subtype", subtype_of_wf(self.wf))
+        kwargs.setdefault("subtype", subtype_of_wf(self.wf))
         samplerate = samplerate or self.sr
         if isinstance(filepath, int):
             rand_range = filepath
-            template = "sound_save_{:0" + str(int(ceil(log10(rand_range)))) + ".0}.wav"
+            template = "sound_save_{:0" + str(int(ceil(log10(rand_range)))) + "}.wav"
             filepath = template.format(randint(0, rand_range))
         else:
             filepath = filepath or "sound_save.wav"
-        sf.write(filepath, self.wf, samplerate=samplerate, subtype=subtype, **kwargs)
+        sf.write(filepath, self.wf, samplerate=samplerate, **kwargs)
 
     ####################################################################################################################
     # TRANSFORMATIONS
@@ -256,7 +256,7 @@ class Sound:
         assert self.sr == append_sound.sr, (
             "Sounds need to have the same sample rate to be appended"
         )
-        return Sound(sr=self.sr, wf=hstack(self.wf, append_sound.wf))
+        return Sound(sr=self.sr, wf=concatenate((self.wf, append_sound.wf)))
 
     ####################################################################################################################
     # DISPLAY FUNCTIONS

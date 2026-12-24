@@ -86,5 +86,7 @@ def disp_wf(wf, sr=DFLT_SR, autoplay=False, wf_plot_func=DFLT_WF_PLOT_FUNC):
     if wf_plot_func is not None:
         if getmodulename(wf_plot_func, "").startswith("matplotlib"):
             plt.figure(figsize=DFLT_FIGSIZE_FOR_WF_PLOTS)
+            if wf_plot_func is plt.specgram:  # its second argument is not the rate
+                wf_plot_func = lambda wf, sr: plt.specgram(wf, Fs=sr)
         wf_plot_func(wf, sr)
     return Audio(data=wf, rate=sr, autoplay=autoplay)
