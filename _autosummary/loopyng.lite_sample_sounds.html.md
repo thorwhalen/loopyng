@@ -34,7 +34,7 @@ Creates a waveform with chunks corresponding to the tags in tag_to_wf_gen_func.
 >>> wf, annots = annotated_wf.get_wf_and_annots()
 >>> assert list(wf) == [
 ...     3003, -17828, -24808, 2511, 0, 1902, 3797, 5677, -30000,
-...     -29900, -29800, -29700, 30000, 30000, 30000, 30000
+...     -28800, -27600, -26400, 30000, 30000, 30000, 30000
 ... ]
 >>> assert list(next(chk_tag_gen)[0]) == [20057, 13723, -22187, 22047]
 ```
@@ -136,7 +136,7 @@ You can specify a sequence of tags:
 The first 5 numbers of the triangular tone
 
 ```pycon
->>> assert list(tag_and_wf_seq[2][1][:5]) == [-30000, -29900, -29800, -29700, -29600]
+>>> assert list(tag_and_wf_seq[2][1][:5]) == [-30000, -28800, -27600, -26400, -25200]
 ```
 
 ### loopyng.lite_sample_sounds.triangular_tone(chk_size=43008, freq=440, sr=44100, max_amplitude=30000)
@@ -145,5 +145,5 @@ Generates a triangular tone using given arguments
 
 ```pycon
 >>> np.random.seed(1)
->>> assert all(triangular_tone(5) == [-30000, -29900, -29800, -29700, -29600])
+>>> assert all(triangular_tone(5) == [-30000, -28800, -27600, -26400, -25200])
 ```

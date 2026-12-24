@@ -355,6 +355,8 @@
     <span class="k">if</span> <span class="n">wf_plot_func</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">getmodulename</span><span class="p">(</span><span class="n">wf_plot_func</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">):</span>
             <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="n">DFLT_FIGSIZE_FOR_WF_PLOTS</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">wf_plot_func</span> <span class="ow">is</span> <span class="n">plt</span><span class="o">.</span><span class="n">specgram</span><span class="p">:</span>  <span class="c1"># its second argument is not the rate</span>
+                <span class="n">wf_plot_func</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">wf</span><span class="p">,</span> <span class="n">sr</span><span class="p">:</span> <span class="n">plt</span><span class="o">.</span><span class="n">specgram</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">Fs</span><span class="o">=</span><span class="n">sr</span><span class="p">)</span>
         <span class="n">wf_plot_func</span><span class="p">(</span><span class="n">wf</span><span class="p">,</span> <span class="n">sr</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Audio</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">wf</span><span class="p">,</span> <span class="n">rate</span><span class="o">=</span><span class="n">sr</span><span class="p">,</span> <span class="n">autoplay</span><span class="o">=</span><span class="n">autoplay</span><span class="p">)</span></div>
 
@@ -386,7 +388,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=f434b289"></script>
+</div><script src="../../../_static/documentation_options.js?v=d4852862"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

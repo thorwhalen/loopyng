@@ -296,7 +296,7 @@
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#loopyng.gen.signal_generators.gen_words" title="loopyng.gen.signal_generators.gen_words"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gen_words</span></code></a>([N, alphabet, spread_pct, proba_dist])</p></td>
-<td><p>Returns a generator of lists, with each consisting of n repetitions of a random word for alphabet, with n being determined by a normal distribution with mean N and variance N * spread_pct</p></td>
+<td><p>Returns a generator of lists, with each consisting of n repetitions of a random word for alphabet, with n being drawn, for each list, from a normal distribution with mean N and variance N * spread_pct</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#loopyng.gen.signal_generators.inlier_outlier" title="loopyng.gen.signal_generators.inlier_outlier"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inlier_outlier</span></code></a>(segment, interval_size, ...)</p></td>
 <td><p></p></td>
@@ -362,7 +362,7 @@
 <dt class="sig sig-object py" id="loopyng.gen.signal_generators.gen_words">
 <span class="sig-prename descclassname"><span class="pre">loopyng.gen.signal_generators.</span></span><span class="sig-name descname"><span class="pre">gen_words</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">N</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alphabet</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'abcde'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">spread_pct</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.01</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">proba_dist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'normal'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/loopyng/gen/signal_generators.html#gen_words"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#loopyng.gen.signal_generators.gen_words" title="Link to this definition">¶</a></dt>
 <dd><p>Returns a generator of lists, with each consisting of n repetitions of a random word for alphabet, with n being
-determined by a normal distribution with mean N and variance N * spread_pct</p>
+drawn, for each list, from a normal distribution with mean N and variance N * spread_pct</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">gen</span> <span class="o">=</span> <span class="n">gen_words</span><span class="p">(</span><span class="n">N</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">alphabet</span><span class="o">=</span><span class="p">(</span><span class="s1">'foo'</span><span class="p">,),</span> <span class="n">spread_pct</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">assert</span> <span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">)</span> <span class="o">==</span> <span class="p">[</span><span class="s1">'foo'</span><span class="p">,</span> <span class="s1">'foo'</span><span class="p">,</span> <span class="s1">'foo'</span><span class="p">]</span>
 </pre></div>
@@ -471,7 +471,7 @@ determined by a normal distribution with mean N and variance N * spread_pct</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=f434b289"></script>
+</div><script src="../_static/documentation_options.js?v=d4852862"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

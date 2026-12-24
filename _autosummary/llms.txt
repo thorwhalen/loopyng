@@ -2,7 +2,6 @@
 
 > Generate synthetic signals for ML pipelines
 
-
 ## Pages in this subsection
 
 - [loopyng](loopyng.html.md): Tools to create audio
